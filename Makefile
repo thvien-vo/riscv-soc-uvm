@@ -3,6 +3,7 @@ TOP   ?= counter
 SIM   ?= verilator
 FLIST := rtl/rtl.f
 BUILD := build
+SCHEM_SRC ?= $(shell cat $(FLIST))
 
 drc:
 	verilator --lint-only -Wall -Wno-MULTITOP -f $(FLIST)
@@ -10,9 +11,13 @@ drc:
 ifeq ($(SIM),verilator)             
 build: drc
 	mkdir -p $(BUILD)
-	verilator --binary --trace --timescale 1ps/1ps -Wno-fatal \
+	@echo "Building $(TB) with Verilator (log: $(BUILD)/build.log) ..."
+	@verilator --binary --trace --timescale 1ps/1ps -Wno-fatal \
 	    --top-module $(TB) -Mdir $(BUILD)/obj_dir -o sim \
-	    -f $(FLIST) tb/$(TB).sv
+	    -f $(FLIST) tb/$(TB).sv > $(BUILD)/build.log 2>&1 \
+	    || (cat $(BUILD)/build.log; exit 1)
+	@grep "%Warning" $(BUILD)/build.log || true
+	@echo "Build OK"
 
 run: build
 	cd $(BUILD) && ./obj_dir/sim | tee sim.log
@@ -30,7 +35,7 @@ wave:
 
 schem:
 	mkdir -p $(BUILD)
-	yosys -q -p "read_verilog -sv $(shell cat $(FLIST)); prep -top $(TOP); write_json $(BUILD)/$(TOP).json"
+	yosys -q -p "read_verilog -sv $(SCHEM_SRC); prep -top $(TOP); write_json $(BUILD)/$(TOP).json"
 	netlistsvg $(BUILD)/$(TOP).json -o $(BUILD)/$(TOP).svg
 	xdg-open $(BUILD)/$(TOP).svg
 
