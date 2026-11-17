@@ -7,3 +7,4 @@ rtl/tests/regfile.sv
 rtl/tests/hs_if.sv
 rtl/tests/hs_pass.sv
 rtl/common/sync_fifo_cnt.sv
+rtl/common/sync_fifo_ptr.sv
