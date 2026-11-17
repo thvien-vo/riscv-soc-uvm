@@ -3,6 +3,7 @@ TOP   ?= counter
 SIM   ?= verilator
 FLIST := rtl/rtl.f
 BUILD := build
+SCHEM_SRC ?= $(shell cat $(FLIST))
 
 drc:
 	verilator --lint-only -Wall -Wno-MULTITOP -f $(FLIST)
@@ -34,7 +35,7 @@ wave:
 
 schem:
 	mkdir -p $(BUILD)
-	yosys -q -p "read_verilog -sv $(shell cat $(FLIST)); prep -top $(TOP); write_json $(BUILD)/$(TOP).json"
+	yosys -q -p "read_verilog -sv $(SCHEM_SRC); prep -top $(TOP); write_json $(BUILD)/$(TOP).json"
 	netlistsvg $(BUILD)/$(TOP).json -o $(BUILD)/$(TOP).svg
 	xdg-open $(BUILD)/$(TOP).svg
 
