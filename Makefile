@@ -10,9 +10,13 @@ drc:
 ifeq ($(SIM),verilator)             
 build: drc
 	mkdir -p $(BUILD)
-	verilator --binary --trace --timescale 1ps/1ps -Wno-fatal \
+	@echo "Building $(TB) with Verilator (log: $(BUILD)/build.log) ..."
+	@verilator --binary --trace --timescale 1ps/1ps -Wno-fatal \
 	    --top-module $(TB) -Mdir $(BUILD)/obj_dir -o sim \
-	    -f $(FLIST) tb/$(TB).sv
+	    -f $(FLIST) tb/$(TB).sv > $(BUILD)/build.log 2>&1 \
+	    || (cat $(BUILD)/build.log; exit 1)
+	@grep "%Warning" $(BUILD)/build.log || true
+	@echo "Build OK"
 
 run: build
 	cd $(BUILD) && ./obj_dir/sim | tee sim.log
