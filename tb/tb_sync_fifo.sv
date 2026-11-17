@@ -92,7 +92,102 @@ initial begin
 	repeat (2) @(posedge clk);
 	@(negedge clk) check_fifo(1'b1, 1'b0, '0, "ROW 0: reset");
 	rst_n = 1'b1;
-	
+
+	cnt_if.wr_en = 1'b1;
+	ptr_if.wr_en = 1'b1;
+	cnt_if.wr_data = 11;
+	ptr_if.wr_data = 11;
+	cnt_if.rd_en = 1'b0;
+	ptr_if.rd_en = 1'b0;
+	@(negedge clk) check_fifo(1'b0, 1'b0, 11, "ROW 1: write 11");
+
+	cnt_if.wr_en = 1'b1;
+	ptr_if.wr_en = 1'b1;
+	cnt_if.wr_data = 22;
+	ptr_if.wr_data = 22;
+	cnt_if.rd_en = 1'b0;
+	ptr_if.rd_en = 1'b0;
+	@(negedge clk) check_fifo(1'b0, 1'b0, 11, "ROW 2: write 22");
+
+	cnt_if.wr_en = 1'b1;
+	ptr_if.wr_en = 1'b1;
+	cnt_if.wr_data = 33;
+	ptr_if.wr_data = 33;
+	cnt_if.rd_en = 1'b0;
+	ptr_if.rd_en = 1'b0;
+	@(negedge clk) check_fifo(1'b0, 1'b0, 11, "ROW 3: write 33");
+
+	cnt_if.wr_en = 1'b1;
+	ptr_if.wr_en = 1'b1;
+	cnt_if.wr_data = 44;
+	ptr_if.wr_data = 44;
+	cnt_if.rd_en = 1'b0;
+	ptr_if.rd_en = 1'b0;
+	@(negedge clk) check_fifo(1'b0, 1'b1, 11, "ROW 4: write 44, full");
+
+	cnt_if.wr_en = 1'b1;
+	ptr_if.wr_en = 1'b1;
+	cnt_if.wr_data = 55;
+	ptr_if.wr_data = 55;
+	cnt_if.rd_en = 1'b0;
+	ptr_if.rd_en = 1'b0;
+	@(negedge clk) check_fifo(1'b0, 1'b1, 11, "ROW 5: write 55 when full, ignored");
+
+	cnt_if.wr_en = 1'b1;
+	ptr_if.wr_en = 1'b1;
+	cnt_if.wr_data = 66;
+	ptr_if.wr_data = 66;
+	cnt_if.rd_en = 1'b1;
+	ptr_if.rd_en = 1'b1;
+	@(negedge clk) check_fifo(1'b0, 1'b0, 22, "ROW 6: write 66 + read 22 when full, read only");
+
+	cnt_if.wr_en = 1'b1;
+	ptr_if.wr_en = 1'b1;
+	cnt_if.wr_data = 77;
+	ptr_if.wr_data = 77;
+	cnt_if.rd_en = 1'b1;
+	ptr_if.rd_en = 1'b1;
+	@(negedge clk) check_fifo(1'b0, 1'b0, 33, "ROW 7: write 77 + read 33 count unchanged");
+
+	cnt_if.wr_en = 1'b0;
+	ptr_if.wr_en = 1'b0;
+	cnt_if.wr_data = '0;
+	ptr_if.wr_data = '0;
+	cnt_if.rd_en = 1'b1;
+	ptr_if.rd_en = 1'b1;
+	@(negedge clk) check_fifo(1'b0, 1'b0, 44, "ROW 8: read 44");
+
+	cnt_if.wr_en = 1'b0;
+	ptr_if.wr_en = 1'b0;
+	cnt_if.wr_data = '0;
+	ptr_if.wr_data = '0;
+	cnt_if.rd_en = 1'b1;
+	ptr_if.rd_en = 1'b1;
+	@(negedge clk) check_fifo(1'b0, 1'b0, 77, "ROW 9: read 77");
+
+	cnt_if.wr_en = 1'b0;
+	ptr_if.wr_en = 1'b0;
+	cnt_if.wr_data = '0;
+	ptr_if.wr_data = '0;
+	cnt_if.rd_en = 1'b1;
+	ptr_if.rd_en = 1'b1;
+	@(negedge clk) check_fifo(1'b1, 1'b0, '0, "ROW 10: empty");
+
+	cnt_if.wr_en = 1'b0;
+	ptr_if.wr_en = 1'b0;
+	cnt_if.wr_data = '0;
+	ptr_if.wr_data = '0;
+	cnt_if.rd_en = 1'b1;
+	ptr_if.rd_en = 1'b1;
+	@(negedge clk) check_fifo(1'b1, 1'b0, '0, "ROW 11: empty");
+
+	cnt_if.wr_en = 1'b1;
+	ptr_if.wr_en = 1'b1;
+	cnt_if.wr_data = 88;
+	ptr_if.wr_data = 88;
+	cnt_if.rd_en = 1'b1;
+	ptr_if.rd_en = 1'b1;
+	@(negedge clk) check_fifo(1'b0, 1'b0, 88, "ROW 12: write and read 88");
 
     if (errors == 0) $display("TEST PASSED");
     else $display("TEST FAILED: %0d error(s)", errors);
