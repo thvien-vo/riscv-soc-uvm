@@ -1,4 +1,4 @@
-`timescale 1ps/1ps
+`timescale 1ns/1ps
 module tb_reg_n;
 localparam int W = 4;
 

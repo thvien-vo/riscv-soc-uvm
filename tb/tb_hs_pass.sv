@@ -1,6 +1,6 @@
 // tb_hs_pass: self-checking testbench for hs_pass (valid/data forward, ready backward)
 // Author: Vo Nguyen Thanh Vien
-`timescale 1ps/1ps
+`timescale 1ns/1ps
 module tb_hs_pass;
 localparam W = 8;
 int errors = 0;
