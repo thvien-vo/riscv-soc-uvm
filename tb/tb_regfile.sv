@@ -1,6 +1,6 @@
 // tb_regfile: self-checking testbench for regfile (reset, write/read, x0, enable)
 // Author: Vo Nguyen Thanh Vien
-`timescale 1ps/1ps
+`timescale 1ns/1ps
 
 module tb_regfile;
     import regfile_pkg::*;

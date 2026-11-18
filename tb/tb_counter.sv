@@ -1,4 +1,5 @@
 // tb 4 bit counter
+`timescale 1ns/1ps
 module tb_counter;
   logic       clk = 0;
   logic       rst_n = 0;
