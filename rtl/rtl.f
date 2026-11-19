@@ -9,3 +9,4 @@ rtl/tests/hs_pass.sv
 rtl/common/sync_fifo_cnt.sv
 rtl/common/sync_fifo_ptr.sv
 rtl/common/sync_2ff.sv
+rtl/common/gray_cnt.sv
