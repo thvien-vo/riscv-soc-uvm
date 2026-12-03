@@ -1,10 +1,10 @@
-TB    ?= tb_counter
-TOP   ?= counter
+TB    ?= tb_sync_fifo
+TOP   ?= sync_fifo_ptr
 SIM   ?= verilator
 FLIST := rtl/rtl.f
 BUILD := build
 SCHEM_SRC ?= $(shell cat $(FLIST))
-TB_FILE := $(firstword $(wildcard tb/unit/$(TB).sv testcode/tb/$(TB).sv))
+TB_FILE := tb/unit/$(TB).sv
 
 drc:
 	verilator --lint-only -Wall -Wno-MULTITOP -f $(FLIST)
