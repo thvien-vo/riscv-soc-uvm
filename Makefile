@@ -4,6 +4,7 @@ SIM   ?= verilator
 FLIST := rtl/rtl.f
 BUILD := build
 SCHEM_SRC ?= $(shell cat $(FLIST))
+TB_FILE := $(firstword $(wildcard tb/unit/$(TB).sv testcode/tb/$(TB).sv))
 
 drc:
 	verilator --lint-only -Wall -Wno-MULTITOP -f $(FLIST)
@@ -14,7 +15,7 @@ build: drc
 	@echo "Building $(TB) with Verilator (log: $(BUILD)/build.log) ..."
 	@verilator --binary --trace --timescale 1ps/1ps -Wno-fatal \
 	    --top-module $(TB) -Mdir $(BUILD)/obj_dir -o sim \
-	    -f $(FLIST) tb/$(TB).sv > $(BUILD)/build.log 2>&1 \
+	    -f $(FLIST) $(TB_FILE) > $(BUILD)/build.log 2>&1 \
 	    || (cat $(BUILD)/build.log; exit 1)
 	@grep "%Warning" $(BUILD)/build.log || true
 	@echo "Build OK"
@@ -24,7 +25,7 @@ run: build
 else                                
 build: drc
 	mkdir -p $(BUILD)
-	iverilog -g2012 -s $(TB) -o $(BUILD)/sim.out -f $(FLIST) tb/$(TB).sv
+	iverilog -g2012 -s $(TB) -o $(BUILD)/sim.out -f $(FLIST) $(TB_FILE)
 
 run: build
 	cd $(BUILD) && vvp sim.out | tee sim.log
