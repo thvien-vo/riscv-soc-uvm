@@ -1,11 +1,5 @@
 rtl/core/regfile_pkg.sv
-testcode/rtl/hs_if.sv
-testcode/rtl/counter.sv
-testcode/rtl/traffic_fsm.sv
-testcode/rtl/reg_n.sv
-testcode/rtl/shift_reg.sv
 rtl/core/regfile.sv
-testcode/rtl/hs_pass.sv
 rtl/common/sync_fifo_cnt.sv
 rtl/common/sync_fifo_ptr.sv
 rtl/common/sync_2ff.sv
